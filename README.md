@@ -5,7 +5,7 @@ visitors' viewport heights as HTML and marks the current visitor's fold in red.
 
 ## Development
 
-Use Node.js **24.21.0** (also recorded in `.node-version`):
+Use Node.js **24.24.0** (also recorded in `.node-version`):
 
 ```sh
 npm ci
@@ -79,8 +79,9 @@ and hashed browser assets in `dist/public`; Fira Mono is bundled locally.
 Pushes to **`master`** run checks, npm audit, a Docker build, and a container scan
 before a separate job deploys with `flyctl deploy --remote-only`. Pull requests to
 `master` and weekly scheduled runs execute checks without deploying. Actions and
-container images use immutable references. Dependabot proposes weekly dependency,
-Docker, and action updates. Keep `.node-version`, the package engine, and Docker's
+container images use immutable references. Dependabot groups routine updates monthly
+by ecosystem and groups npm security fixes separately as alerts arrive. Major Node
+upgrades require manual review. Keep `.node-version`, the package engine, and Docker's
 Node version aligned when accepting runtime updates; review the pinned Fly CLI and
 Trivy scanner versions periodically too.
 
@@ -89,7 +90,7 @@ production secrets. This validates configuration and performs a read-only Redis
 check; a failure stops the deployment before machine updates, including when the
 app was idle. The check does not alter the histogram or visitor locks.
 
-The production image uses a pinned Distroless Node 24.21.0 runtime as a non-root
+The production image uses a pinned Distroless Node 24 runtime as a non-root
 user, with production dependencies only and no shell or package manager. Build
 tools stay in separate stages.
 Fly serves port 3000 through HTTPS in London, checks `/health`, caps concurrent
